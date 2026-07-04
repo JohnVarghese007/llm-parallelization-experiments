@@ -1,0 +1,62 @@
+#include "floyd_warshall.hpp"
+#include <cmath>
+#include <limits>
+
+static constexpr double INF = std::numeric_limits<double>::infinity();
+
+Graph make_graph(int n) {
+    Graph g;
+    g.n = n;
+    g.dist.assign(n * n, INF);
+    return g;
+}
+
+double& cell(Graph& g, int i, int j) {
+    return g.dist[i * g.n + j];
+}
+
+double cell_const(const Graph& g, int i, int j) {
+    return g.dist[i * g.n + j];
+}
+
+void initialize(Graph& g) {
+    int n = g.n;
+    for (int i = 0; i < n; ++i) {
+        for (int j = 0; j < n; ++j) {
+            if (i == j) {
+                cell(g, i, j) = 0.0;
+            } else {
+                double w = std::abs(i - j);
+                if (w <= 5.0) {
+                    cell(g, i, j) = w;
+                } else {
+                    cell(g, i, j) = INF;
+                }
+            }
+        }
+    }
+}
+
+double floyd_warshall(Graph& g) {
+    int n = g.n;
+    for (int k = 0; k < n; ++k) {
+        for (int i = 0; i < n; ++i) {
+            double ik = cell_const(g, i, k);
+            if (ik == INF) continue;
+            for (int j = 0; j < n; ++j) {
+                double kj = cell_const(g, k, j);
+                if (kj == INF) continue;
+                double through_k = ik + kj;
+                double& ij = cell(g, i, j);
+                if (through_k < ij) {
+                    ij = through_k;
+                }
+            }
+        }
+    }
+    double sum = 0.0;
+    for (double d : g.dist) {
+        if (d < INF) sum += d;
+    }
+    return sum;
+}

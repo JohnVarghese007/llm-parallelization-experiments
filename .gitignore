@@ -1,0 +1,43 @@
+# Environment files
+.env
+.env.*
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# C++ build artifacts
+*.o
+*.out
+*.exe
+*.ll
+*.a
+*.so
+*.dylib
+
+# CMake / Make build directories
+build/
+dist/
+cmake-build-*/
+
+# Generated code + temporary outputs
+generated/
+output.txt
+
+# Results that should not be tracked
+results/*
+
+# IDE / editor configs
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs
+*.log
+
+# MacOS / Linux junk
+.DS_Store
+Thumbs.db
