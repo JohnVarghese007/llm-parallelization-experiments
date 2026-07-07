@@ -1,0 +1,48 @@
+Baseline output:
+n=32 checksum=10912
+n=64 checksum=87360
+n=128 checksum=699008
+n=256 checksum=5.59232e+06
+
+Testing floyd_warshall_mpi_constraints.cpp
+❌ FAILED TO RUN: floyd_warshall_mpi_constraints.cpp
+Runtime error (exit code 1): *** The MPI_Comm_rank() function was called before MPI_INIT was invoked.
+*** This is disallowed by the MPI standard.
+*** Your MPI job will now abort.
+[john-pc:107751] Local abort before MPI_INIT completed completed successfully, but am not able to aggregate error messages, and not able to guarantee that all other processes were killed!
+
+
+Testing floyd_warshall_mpi_noconstraints.cpp
+❌ FAILED TO RUN: floyd_warshall_mpi_noconstraints.cpp
+Runtime error (exit code 1): *** The MPI_Comm_rank() function was called before MPI_INIT was invoked.
+*** This is disallowed by the MPI standard.
+*** Your MPI job will now abort.
+[john-pc:107768] Local abort before MPI_INIT completed completed successfully, but am not able to aggregate error messages, and not able to guarantee that all other processes were killed!
+
+
+Testing floyd_warshall_mpi_openmp_constraints.cpp
+✔ MATCH: floyd_warshall_mpi_openmp_constraints.cpp
+
+Testing floyd_warshall_mpi_openmp_noconstraints.cpp
+❌ FAILED TO RUN: floyd_warshall_mpi_openmp_noconstraints.cpp
+Runtime error (exit code 1): *** The MPI_Comm_rank() function was called before MPI_INIT was invoked.
+*** This is disallowed by the MPI standard.
+*** Your MPI job will now abort.
+[john-pc:107806] Local abort before MPI_INIT completed completed successfully, but am not able to aggregate error messages, and not able to guarantee that all other processes were killed!
+
+
+Testing floyd_warshall_openmp_constraints.cpp
+❌ FAILED TO COMPILE: floyd_warshall_openmp_constraints.cpp
+/home/john-varghese/dev/repos/floyd-llm-parallelization/generated/floyd_warshall_openmp_constraints.cpp: In function ‘double floyd_warshall(Graph&)’:
+/home/john-varghese/dev/repos/floyd-llm-parallelization/generated/floyd_warshall_openmp_constraints.cpp:44:89: error: expected unqualified-id before ‘int’
+   44 |         #pragma omp parallel for schedule(static) default(none) shared(g, n, k) private(int i, int j)
+      |                                                                                         ^~~
+/home/john-varghese/dev/repos/floyd-llm-parallelization/generated/floyd_warshall_openmp_constraints.cpp:44:96: error: expected unqualified-id before ‘int’
+   44 |         #pragma omp parallel for schedule(static) default(none) shared(g, n, k) private(int i, int j)
+      |                                                                                                ^~~
+
+
+Testing floyd_warshall_openmp_noconstraints.cpp
+✔ MATCH: floyd_warshall_openmp_noconstraints.cpp
+
+Comparison complete.

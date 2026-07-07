@@ -1,0 +1,32 @@
+[CustomPromptParallelizer] Skipping constraint extraction...
+[CustomPromptParallelizer] Generating parallel code...
+[CustomPromptParallelizer] Output written to /home/john-varghese/dev/repos/floyd-llm-parallelization/generated/parallel_floyd_warshall_noconstraints.cpp
+[CustomPromptParallelizer] Skipping constraint extraction...
+[CustomPromptParallelizer] Generating parallel code...
+[CustomPromptParallelizer] Output written to /home/john-varghese/dev/repos/floyd-llm-parallelization/generated/parallel_floyd_warshall_noconstraints.cpp
+
+=== Generating initial parallel version ===
+
+Baseline output:
+n=32 checksum=10912
+n=64 checksum=87360
+n=128 checksum=699008
+n=256 checksum=5.59232e+06
+
+Testing initial generated version: fw_refined_initial.cpp
+❌ Initial version compile error: /home/john-varghese/dev/repos/floyd-llm-parallelization/generated/fw_refined_initial.cpp: In function ‘double floyd_warshall(Graph&)’:
+/home/john-varghese/dev/repos/floyd-llm-parallelization/generated/fw_refined_initial.cpp:46:13: error: not enough for loops to collapse
+   46 |             double ik = cell_const(g, i, k);
+      |             ^~~~~~
+/home/john-varghese/dev/repos/floyd-llm-parallelization/generated/fw_refined_initial.cpp:46:39: error: ‘i’ was not declared in this scope; did you mean ‘ik’?
+   46 |             double ik = cell_const(g, i, k);
+      |                                       ^
+      |                                       ik
+
+
+=== Entering refinement loop ===
+
+
+--- Iteration 1 ---
+✔ SUCCESS: Output matches baseline.
+Final file: /home/john-varghese/dev/repos/floyd-llm-parallelization/generated/fw_refined_iter1.cpp

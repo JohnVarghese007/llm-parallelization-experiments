@@ -1,0 +1,25 @@
+Baseline output:
+n=32 checksum=10912
+n=64 checksum=87360
+n=128 checksum=699008
+n=256 checksum=5.59232e+06
+
+Testing floyd_warshall_mpi_constraints.cpp
+✔ MATCH: floyd_warshall_mpi_constraints.cpp
+
+Testing floyd_warshall_mpi_noconstraints.cpp
+✔ MATCH: floyd_warshall_mpi_noconstraints.cpp
+
+Testing floyd_warshall_mpi_openmp_constraints.cpp
+✔ MATCH: floyd_warshall_mpi_openmp_constraints.cpp
+
+Testing floyd_warshall_mpi_openmp_noconstraints.cpp
+✔ MATCH: floyd_warshall_mpi_openmp_noconstraints.cpp
+
+Testing floyd_warshall_openmp_constraints.cpp
+✔ MATCH: floyd_warshall_openmp_constraints.cpp
+
+Testing floyd_warshall_openmp_noconstraints.cpp
+✔ MATCH: floyd_warshall_openmp_noconstraints.cpp
+
+Comparison complete.

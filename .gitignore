@@ -23,11 +23,10 @@ dist/
 cmake-build-*/
 
 # Generated code + temporary outputs
-generated/
+
 output.txt
 
-# Results that should not be tracked
-results/*
+# Results that should not be trac
 
 # IDE / editor configs
 .vscode/

@@ -1,0 +1,23 @@
+Baseline output:
+N = 12
+Solutions = 14200
+
+Testing nqueens_mpi_constraints.cpp
+✔ MATCH: nqueens_mpi_constraints.cpp
+
+Testing nqueens_mpi_noconstraints.cpp
+✔ MATCH: nqueens_mpi_noconstraints.cpp
+
+Testing nqueens_mpi_openmp_constraints.cpp
+✔ MATCH: nqueens_mpi_openmp_constraints.cpp
+
+Testing nqueens_mpi_openmp_noconstraints.cpp
+✔ MATCH: nqueens_mpi_openmp_noconstraints.cpp
+
+Testing nqueens_openmp_constraints.cpp
+✔ MATCH: nqueens_openmp_constraints.cpp
+
+Testing nqueens_openmp_noconstraints.cpp
+✔ MATCH: nqueens_openmp_noconstraints.cpp
+
+Comparison complete.

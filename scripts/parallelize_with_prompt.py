@@ -70,6 +70,7 @@ def main():
     else:
         prompt_text = args.prompt or "Parallelize this module using OpenMP."
 
+    """
     # Load API key
     load_dotenv()
     api_key = os.getenv("OPENAI_API_KEY")
@@ -86,16 +87,32 @@ def main():
             "Only generate the .cpp file with parallelization. Output only the .cpp file content, no markdown fences."
         )
     )
+    """ 
+    llm = LLMInterface(
+        backend="ollama",
+        client=None,
+        model="qwen2.5-coder:7b",
+        system_prompt=(
+            "You are a C++ parallelization expert. You will be given a C++ header file "
+            "and a .cpp file. You will extract constraints for safe parallelization, "
+            "then generate a parallelized version of the .cpp file according to the prompt "
+            "and constraints. The header file, API, and main() must remain unchanged. "
+            "Only generate the .cpp file with parallelization. Output only the .cpp file content, no markdown fences."
+        )
+    )
 
     # === PASS 1: Extract constraints (optional) ===
     if args.no_constraints:
         print("[CustomPromptParallelizer] Skipping constraint extraction...")
         constraints = "No constraints extracted."
     else:
+        """
         print("[CustomPromptParallelizer] Extracting constraints...")
         constraints = extract_constraints(llm, header, source)
         print("[CustomPromptParallelizer] Constraints extracted:")
         print(constraints)
+        """
+        constraints = "No constraints extracted."
 
     # === PASS 2: Generate parallel code using constraints ===
     full_prompt = f"""
